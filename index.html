@@ -44,6 +44,14 @@
       box-shadow: var(--shadow);
     }
 
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
     .brand {
       display: inline-block;
       padding: 7px 14px;
@@ -52,7 +60,30 @@
       letter-spacing: 0.01em;
       color: #0c0c0c;
       background: linear-gradient(90deg, var(--accent), var(--accent2));
-      margin-bottom: 16px;
+    }
+
+    .language-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .language-button {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      padding: 8px 9px;
+    }
+
+    .language-button[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.34);
     }
 
     h1 {
@@ -84,9 +115,7 @@
       margin: 0;
     }
 
-    a {
-      color: var(--accent);
-    }
+    a { color: var(--accent); }
 
     .footer {
       margin-top: 24px;
@@ -106,64 +135,369 @@
         padding: 22px;
         border-radius: 20px;
       }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .language-switcher {
+        justify-content: flex-start;
+      }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="card">
-      <div class="brand">Grayscale</div>
-      <h1>Privacy Policy</h1>
-      <div class="meta">Effective date: March 10, 2026</div>
-
-      <p>
-        Grayscale is designed to reduce distraction in Safari while keeping your data private.
-        The app does not use accounts, analytics, trackers, or remote databases.
-      </p>
-
-      <h2>What Grayscale Stores</h2>
-      <ul>
-        <li>Grayscale stores your app settings on your device so Safari can apply them.</li>
-        <li>This includes whether grayscale is enabled and the websites in your whitelist.</li>
-        <li>These settings are kept locally in Apple-provided app storage.</li>
-      </ul>
-
-      <h2>What Grayscale Does Not Collect</h2>
-      <ul>
-        <li>We do not collect your browsing history.</li>
-        <li>We do not collect website content.</li>
-        <li>We do not collect passwords, form data, or messages.</li>
-        <li>We do not collect analytics, diagnostics, advertising identifiers, or tracking data.</li>
-        <li>We do not create or require an account.</li>
-      </ul>
-
-      <h2>How the App Works</h2>
-      <p>
-        Grayscale applies a visual grayscale effect in Safari and skips websites that you add to your whitelist.
-        The extension only uses the minimum local settings needed to apply that behavior.
-      </p>
-
-      <h2>Payments</h2>
-      <p>
-        If you purchase Grayscale, payment is processed by Apple through the App Store.
-        We do not receive your payment card details.
-      </p>
-
-      <h2>Data Sharing</h2>
-      <p>
-        We do not sell, rent, or share personal data because we do not collect personal data in the first place.
-      </p>
-
-      <h2>Your Control</h2>
-      <p>
-        You can disable the extension, clear your whitelist, or remove the app at any time.
-        Removing the app deletes the app's locally stored settings from your device, subject to Apple's system behavior.
-      </p>
-
-      <div class="footer">
-        This policy applies to the Grayscale app and its Safari extension on iPhone, iPad, and Mac.
+      <div class="topbar">
+        <div class="brand">Grayscale</div>
+        <div class="language-switcher" aria-label="Language selector">
+          <button class="language-button" type="button" data-lang="en" aria-label="English">🇺🇸</button>
+          <button class="language-button" type="button" data-lang="fr" aria-label="Français">🇫🇷</button>
+          <button class="language-button" type="button" data-lang="es" aria-label="Español">🇪🇸</button>
+          <button class="language-button" type="button" data-lang="ja" aria-label="日本語">🇯🇵</button>
+          <button class="language-button" type="button" data-lang="de" aria-label="Deutsch">🇩🇪</button>
+          <button class="language-button" type="button" data-lang="zh" aria-label="简体中文">🇨🇳</button>
+          <button class="language-button" type="button" data-lang="pt" aria-label="Português">🇵🇹</button>
+          <button class="language-button" type="button" data-lang="it" aria-label="Italiano">🇮🇹</button>
+        </div>
       </div>
+
+      <h1 data-i18n="title">Privacy Policy</h1>
+      <div class="meta" data-i18n="date">Effective date: March 10, 2026</div>
+
+      <p data-i18n="intro">Grayscale is designed to reduce distraction in Safari while keeping your data private. The app does not use accounts, analytics, trackers, or remote databases.</p>
+
+      <h2 data-i18n="storesTitle">What Grayscale Stores</h2>
+      <ul data-i18n-list="stores"></ul>
+
+      <h2 data-i18n="doesNotCollectTitle">What Grayscale Does Not Collect</h2>
+      <ul data-i18n-list="doesNotCollect"></ul>
+
+      <h2 data-i18n="howTitle">How the App Works</h2>
+      <p data-i18n="howText">Grayscale applies a visual grayscale effect in Safari and skips websites that you add to your whitelist. The extension only uses the minimum local settings needed to apply that behavior.</p>
+
+      <h2 data-i18n="paymentsTitle">Payments</h2>
+      <p data-i18n="paymentsText">If you purchase Grayscale, payment is processed by Apple through the App Store. We do not receive your payment card details.</p>
+
+      <h2 data-i18n="sharingTitle">Data Sharing</h2>
+      <p data-i18n="sharingText">We do not sell, rent, or share personal data because we do not collect personal data in the first place.</p>
+
+      <h2 data-i18n="controlTitle">Your Control</h2>
+      <p data-i18n="controlText">You can disable the extension, clear your whitelist, or remove the app at any time. Removing the app deletes the app's locally stored settings from your device, subject to Apple's system behavior.</p>
+
+      <div class="footer" data-i18n="footer">This policy applies to the Grayscale app and its Safari extension on iPhone, iPad, and Mac.</div>
     </section>
   </main>
+
+  <script>
+    const translations = {
+      en: {
+        title: "Privacy Policy",
+        metaTitle: "Grayscale Privacy Policy",
+        metaDescription: "Privacy Policy for Grayscale",
+        date: "Effective date: March 10, 2026",
+        intro: "Grayscale is designed to reduce distraction in Safari while keeping your data private. The app does not use accounts, analytics, trackers, or remote databases.",
+        storesTitle: "What Grayscale Stores",
+        stores: [
+          "Grayscale stores your app settings on your device so Safari can apply them.",
+          "This includes whether grayscale is enabled and the websites in your whitelist.",
+          "These settings are kept locally in Apple-provided app storage."
+        ],
+        doesNotCollectTitle: "What Grayscale Does Not Collect",
+        doesNotCollect: [
+          "We do not collect your browsing history.",
+          "We do not collect website content.",
+          "We do not collect passwords, form data, or messages.",
+          "We do not collect analytics, diagnostics, advertising identifiers, or tracking data.",
+          "We do not create or require an account."
+        ],
+        howTitle: "How the App Works",
+        howText: "Grayscale applies a visual grayscale effect in Safari and skips websites that you add to your whitelist. The extension only uses the minimum local settings needed to apply that behavior.",
+        paymentsTitle: "Payments",
+        paymentsText: "If you purchase Grayscale, payment is processed by Apple through the App Store. We do not receive your payment card details.",
+        sharingTitle: "Data Sharing",
+        sharingText: "We do not sell, rent, or share personal data because we do not collect personal data in the first place.",
+        controlTitle: "Your Control",
+        controlText: "You can disable the extension, clear your whitelist, or remove the app at any time. Removing the app deletes the app's locally stored settings from your device, subject to Apple's system behavior.",
+        footer: "This policy applies to the Grayscale app and its Safari extension on iPhone, iPad, and Mac."
+      },
+      fr: {
+        title: "Politique de confidentialité",
+        metaTitle: "Politique de confidentialité de Grayscale",
+        metaDescription: "Politique de confidentialité de Grayscale",
+        date: "Date d’entrée en vigueur : 10 mars 2026",
+        intro: "Grayscale est conçu pour réduire les distractions dans Safari tout en gardant vos données privées. L’app n’utilise pas de compte, d’analyses, de traceurs ni de bases de données distantes.",
+        storesTitle: "Ce que Grayscale stocke",
+        stores: [
+          "Grayscale stocke les réglages de l’app sur votre appareil afin que Safari puisse les appliquer.",
+          "Cela inclut l’activation du mode gris et les sites web présents dans votre whitelist.",
+          "Ces réglages restent localement dans l’espace de stockage fourni par Apple."
+        ],
+        doesNotCollectTitle: "Ce que Grayscale ne collecte pas",
+        doesNotCollect: [
+          "Nous ne collectons pas votre historique de navigation.",
+          "Nous ne collectons pas le contenu des sites web.",
+          "Nous ne collectons pas les mots de passe, données de formulaires ou messages.",
+          "Nous ne collectons pas d’analyses, de diagnostics, d’identifiants publicitaires ou de données de suivi.",
+          "Nous ne créons et ne demandons aucun compte."
+        ],
+        howTitle: "Fonctionnement de l’app",
+        howText: "Grayscale applique un effet visuel en niveaux de gris dans Safari et ignore les sites que vous ajoutez à votre whitelist. L’extension utilise uniquement les réglages locaux minimum nécessaires à ce fonctionnement.",
+        paymentsTitle: "Paiements",
+        paymentsText: "Si vous achetez Grayscale, le paiement est traité par Apple via l’App Store. Nous ne recevons pas les informations de votre carte bancaire.",
+        sharingTitle: "Partage des données",
+        sharingText: "Nous ne vendons, louons ni partageons de données personnelles, car nous ne collectons aucune donnée personnelle.",
+        controlTitle: "Votre contrôle",
+        controlText: "Vous pouvez désactiver l’extension, vider votre whitelist ou supprimer l’app à tout moment. La suppression de l’app efface les réglages stockés localement sur votre appareil, selon le comportement du système Apple.",
+        footer: "Cette politique s’applique à l’app Grayscale et à son extension Safari sur iPhone, iPad et Mac."
+      },
+      es: {
+        title: "Política de privacidad",
+        metaTitle: "Política de privacidad de Grayscale",
+        metaDescription: "Política de privacidad de Grayscale",
+        date: "Fecha de entrada en vigor: 10 de marzo de 2026",
+        intro: "Grayscale está diseñado para reducir las distracciones en Safari manteniendo tus datos privados. La app no usa cuentas, analíticas, rastreadores ni bases de datos remotas.",
+        storesTitle: "Qué almacena Grayscale",
+        stores: [
+          "Grayscale guarda los ajustes de la app en tu dispositivo para que Safari pueda aplicarlos.",
+          "Esto incluye si el modo gris está activado y los sitios web de tu lista blanca.",
+          "Estos ajustes se mantienen localmente en el almacenamiento proporcionado por Apple."
+        ],
+        doesNotCollectTitle: "Qué no recopila Grayscale",
+        doesNotCollect: [
+          "No recopilamos tu historial de navegación.",
+          "No recopilamos el contenido de los sitios web.",
+          "No recopilamos contraseñas, datos de formularios ni mensajes.",
+          "No recopilamos analíticas, diagnósticos, identificadores publicitarios ni datos de seguimiento.",
+          "No creamos ni requerimos una cuenta."
+        ],
+        howTitle: "Cómo funciona la app",
+        howText: "Grayscale aplica un efecto visual en escala de grises en Safari y omite los sitios web que añades a tu lista blanca. La extensión solo usa los ajustes locales mínimos necesarios para aplicar este comportamiento.",
+        paymentsTitle: "Pagos",
+        paymentsText: "Si compras Grayscale, el pago lo procesa Apple a través del App Store. No recibimos los datos de tu tarjeta de pago.",
+        sharingTitle: "Compartir datos",
+        sharingText: "No vendemos, alquilamos ni compartimos datos personales porque, para empezar, no recopilamos datos personales.",
+        controlTitle: "Tu control",
+        controlText: "Puedes desactivar la extensión, borrar tu lista blanca o eliminar la app en cualquier momento. Al eliminar la app se borran los ajustes almacenados localmente en tu dispositivo, sujeto al comportamiento del sistema de Apple.",
+        footer: "Esta política se aplica a la app Grayscale y a su extensión de Safari en iPhone, iPad y Mac."
+      },
+      ja: {
+        title: "プライバシーポリシー",
+        metaTitle: "Grayscale プライバシーポリシー",
+        metaDescription: "Grayscale のプライバシーポリシー",
+        date: "施行日：2026年3月10日",
+        intro: "Grayscaleは、データのプライバシーを保ちながらSafariでの気散りを減らすために設計されています。このアプリは、アカウント、分析、トラッカー、リモートデータベースを使用しません。",
+        storesTitle: "Grayscaleが保存するもの",
+        stores: [
+          "Grayscaleは、Safariで設定を適用できるように、アプリ設定をデバイス上に保存します。",
+          "これには、グレースケールが有効かどうか、およびホワイトリストに登録したWebサイトが含まれます。",
+          "これらの設定は、Appleが提供するアプリストレージ内にローカルで保存されます。"
+        ],
+        doesNotCollectTitle: "Grayscaleが収集しないもの",
+        doesNotCollect: [
+          "閲覧履歴は収集しません。",
+          "Webサイトのコンテンツは収集しません。",
+          "パスワード、フォームデータ、メッセージは収集しません。",
+          "分析、診断、広告識別子、トラッキングデータは収集しません。",
+          "アカウントの作成や利用は必要ありません。"
+        ],
+        howTitle: "アプリの仕組み",
+        howText: "GrayscaleはSafariで視覚的なグレースケール効果を適用し、ホワイトリストに追加したWebサイトではその効果をスキップします。拡張機能は、この動作に必要な最小限のローカル設定のみを使用します。",
+        paymentsTitle: "支払い",
+        paymentsText: "Grayscaleを購入した場合、支払いはApp Storeを通じてAppleにより処理されます。当方が支払いカード情報を受け取ることはありません。",
+        sharingTitle: "データ共有",
+        sharingText: "当方は個人データを収集していないため、個人データを販売、貸与、共有することはありません。",
+        controlTitle: "ユーザーによる管理",
+        controlText: "拡張機能の無効化、ホワイトリストの削除、アプリの削除はいつでも行えます。アプリを削除すると、Appleのシステム動作に従い、デバイス上にローカル保存されたアプリ設定が削除されます。",
+        footer: "このポリシーは、iPhone、iPad、Mac上のGrayscaleアプリおよびSafari拡張機能に適用されます。"
+      },
+      de: {
+        title: "Datenschutzerklärung",
+        metaTitle: "Grayscale Datenschutzerklärung",
+        metaDescription: "Datenschutzerklärung für Grayscale",
+        date: "Gültig ab: 10. März 2026",
+        intro: "Grayscale wurde entwickelt, um Ablenkungen in Safari zu reduzieren und deine Daten privat zu halten. Die App verwendet keine Konten, Analysen, Tracker oder entfernten Datenbanken.",
+        storesTitle: "Was Grayscale speichert",
+        stores: [
+          "Grayscale speichert deine App-Einstellungen auf deinem Gerät, damit Safari sie anwenden kann.",
+          "Dazu gehört, ob Graustufen aktiviert sind und welche Websites in deiner Whitelist stehen.",
+          "Diese Einstellungen bleiben lokal im von Apple bereitgestellten App-Speicher."
+        ],
+        doesNotCollectTitle: "Was Grayscale nicht sammelt",
+        doesNotCollect: [
+          "Wir sammeln deinen Browserverlauf nicht.",
+          "Wir sammeln keine Website-Inhalte.",
+          "Wir sammeln keine Passwörter, Formulardaten oder Nachrichten.",
+          "Wir sammeln keine Analysen, Diagnosedaten, Werbe-IDs oder Tracking-Daten.",
+          "Wir erstellen oder verlangen kein Konto."
+        ],
+        howTitle: "Wie die App funktioniert",
+        howText: "Grayscale wendet in Safari einen visuellen Graustufen-Effekt an und überspringt Websites, die du deiner Whitelist hinzufügst. Die Erweiterung verwendet nur die minimal notwendigen lokalen Einstellungen, um dieses Verhalten anzuwenden.",
+        paymentsTitle: "Zahlungen",
+        paymentsText: "Wenn du Grayscale kaufst, wird die Zahlung über Apple im App Store abgewickelt. Wir erhalten keine Zahlungs- oder Kartendaten.",
+        sharingTitle: "Datenweitergabe",
+        sharingText: "Wir verkaufen, vermieten oder teilen keine personenbezogenen Daten, weil wir keine personenbezogenen Daten sammeln.",
+        controlTitle: "Deine Kontrolle",
+        controlText: "Du kannst die Erweiterung deaktivieren, deine Whitelist leeren oder die App jederzeit entfernen. Beim Entfernen der App werden die lokal gespeicherten App-Einstellungen von deinem Gerät gelöscht, abhängig vom Systemverhalten von Apple.",
+        footer: "Diese Richtlinie gilt für die Grayscale-App und ihre Safari-Erweiterung auf iPhone, iPad und Mac."
+      },
+      zh: {
+        title: "隐私政策",
+        metaTitle: "Grayscale 隐私政策",
+        metaDescription: "Grayscale 隐私政策",
+        date: "生效日期：2026年3月10日",
+        intro: "Grayscale 旨在减少 Safari 中的干扰，同时保护你的数据隐私。本应用不使用账户、分析工具、跟踪器或远程数据库。",
+        storesTitle: "Grayscale 存储的内容",
+        stores: [
+          "Grayscale 会将你的应用设置存储在设备上，以便 Safari 可以应用这些设置。",
+          "这包括灰度模式是否启用，以及你白名单中的网站。",
+          "这些设置会保留在 Apple 提供的本地应用存储中。"
+        ],
+        doesNotCollectTitle: "Grayscale 不收集的内容",
+        doesNotCollect: [
+          "我们不收集你的浏览历史。",
+          "我们不收集网站内容。",
+          "我们不收集密码、表单数据或消息。",
+          "我们不收集分析、诊断、广告标识符或跟踪数据。",
+          "我们不会创建或要求账户。"
+        ],
+        howTitle: "应用如何工作",
+        howText: "Grayscale 会在 Safari 中应用视觉灰度效果，并跳过你添加到白名单的网站。扩展只使用实现该功能所需的最少本地设置。",
+        paymentsTitle: "付款",
+        paymentsText: "如果你购买 Grayscale，付款将由 Apple 通过 App Store 处理。我们不会收到你的支付卡信息。",
+        sharingTitle: "数据共享",
+        sharingText: "我们不会出售、出租或共享个人数据，因为我们本身不收集个人数据。",
+        controlTitle: "你的控制权",
+        controlText: "你可以随时停用扩展、清空白名单或删除应用。删除应用会根据 Apple 系统行为，从你的设备中删除应用本地存储的设置。",
+        footer: "本政策适用于 iPhone、iPad 和 Mac 上的 Grayscale 应用及其 Safari 扩展。"
+      },
+      pt: {
+        title: "Política de Privacidade",
+        metaTitle: "Política de Privacidade do Grayscale",
+        metaDescription: "Política de Privacidade do Grayscale",
+        date: "Data de entrada em vigor: 10 de março de 2026",
+        intro: "O Grayscale foi criado para reduzir distrações no Safari mantendo os teus dados privados. A app não utiliza contas, análises, rastreadores nem bases de dados remotas.",
+        storesTitle: "O que o Grayscale guarda",
+        stores: [
+          "O Grayscale guarda as definições da app no teu dispositivo para que o Safari as possa aplicar.",
+          "Isto inclui se o modo em tons de cinzento está ativado e os sites na tua lista branca.",
+          "Estas definições ficam localmente no armazenamento da app fornecido pela Apple."
+        ],
+        doesNotCollectTitle: "O que o Grayscale não recolhe",
+        doesNotCollect: [
+          "Não recolhemos o teu histórico de navegação.",
+          "Não recolhemos o conteúdo dos sites.",
+          "Não recolhemos palavras-passe, dados de formulários ou mensagens.",
+          "Não recolhemos análises, diagnósticos, identificadores publicitários ou dados de rastreio.",
+          "Não criamos nem exigimos uma conta."
+        ],
+        howTitle: "Como a app funciona",
+        howText: "O Grayscale aplica um efeito visual em tons de cinzento no Safari e ignora os sites que adicionas à tua lista branca. A extensão usa apenas as definições locais mínimas necessárias para aplicar esse comportamento.",
+        paymentsTitle: "Pagamentos",
+        paymentsText: "Se comprares o Grayscale, o pagamento é processado pela Apple através da App Store. Não recebemos os dados do teu cartão de pagamento.",
+        sharingTitle: "Partilha de dados",
+        sharingText: "Não vendemos, alugamos nem partilhamos dados pessoais porque, em primeiro lugar, não recolhemos dados pessoais.",
+        controlTitle: "O teu controlo",
+        controlText: "Podes desativar a extensão, limpar a tua lista branca ou remover a app a qualquer momento. Remover a app elimina do teu dispositivo as definições guardadas localmente, sujeito ao comportamento do sistema da Apple.",
+        footer: "Esta política aplica-se à app Grayscale e à sua extensão Safari no iPhone, iPad e Mac."
+      },
+      it: {
+        title: "Informativa sulla privacy",
+        metaTitle: "Informativa sulla privacy di Grayscale",
+        metaDescription: "Informativa sulla privacy di Grayscale",
+        date: "Data di entrata in vigore: 10 marzo 2026",
+        intro: "Grayscale è progettata per ridurre le distrazioni in Safari mantenendo privati i tuoi dati. L’app non usa account, analisi, tracker o database remoti.",
+        storesTitle: "Cosa memorizza Grayscale",
+        stores: [
+          "Grayscale memorizza le impostazioni dell’app sul tuo dispositivo, così Safari può applicarle.",
+          "Questo include se la scala di grigi è attiva e i siti web nella tua whitelist.",
+          "Queste impostazioni restano localmente nello spazio di archiviazione dell’app fornito da Apple."
+        ],
+        doesNotCollectTitle: "Cosa non raccoglie Grayscale",
+        doesNotCollect: [
+          "Non raccogliamo la tua cronologia di navigazione.",
+          "Non raccogliamo il contenuto dei siti web.",
+          "Non raccogliamo password, dati dei moduli o messaggi.",
+          "Non raccogliamo analisi, diagnostica, identificatori pubblicitari o dati di tracciamento.",
+          "Non creiamo né richiediamo un account."
+        ],
+        howTitle: "Come funziona l’app",
+        howText: "Grayscale applica un effetto visivo in scala di grigi in Safari e ignora i siti web che aggiungi alla whitelist. L’estensione usa solo le impostazioni locali minime necessarie per applicare questo comportamento.",
+        paymentsTitle: "Pagamenti",
+        paymentsText: "Se acquisti Grayscale, il pagamento viene elaborato da Apple tramite l’App Store. Non riceviamo i dati della tua carta di pagamento.",
+        sharingTitle: "Condivisione dei dati",
+        sharingText: "Non vendiamo, affittiamo né condividiamo dati personali perché non raccogliamo dati personali.",
+        controlTitle: "Il tuo controllo",
+        controlText: "Puoi disattivare l’estensione, svuotare la whitelist o rimuovere l’app in qualsiasi momento. La rimozione dell’app elimina dal dispositivo le impostazioni memorizzate localmente, secondo il comportamento del sistema Apple.",
+        footer: "Questa informativa si applica all’app Grayscale e alla sua estensione Safari su iPhone, iPad e Mac."
+      }
+    };
+
+    const aliases = {
+      en: "en",
+      fr: "fr",
+      es: "es",
+      ja: "ja",
+      de: "de",
+      zh: "zh",
+      "zh-cn": "zh",
+      "zh-hans": "zh",
+      pt: "pt",
+      "pt-pt": "pt",
+      "pt-br": "pt",
+      it: "it"
+    };
+
+    const buttons = document.querySelectorAll(".language-button");
+    const storedLanguage = localStorage.getItem("grayscale-privacy-language");
+    const browserLanguage = navigator.language.toLowerCase();
+    const initialLanguage = normalizeLanguage(storedLanguage || browserLanguage);
+
+    function normalizeLanguage(language) {
+      if (!language) return "en";
+      const normalized = language.toLowerCase();
+      return aliases[normalized] || aliases[normalized.split("-")[0]] || "en";
+    }
+
+    function renderList(key, items) {
+      const list = document.querySelector(`[data-i18n-list="${key}"]`);
+      list.innerHTML = "";
+      items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+    }
+
+    function setLanguage(language) {
+      const selected = normalizeLanguage(language);
+      const copy = translations[selected] || translations.en;
+
+      document.documentElement.lang = selected === "zh" ? "zh-Hans" : selected;
+      document.title = copy.metaTitle;
+      document.querySelector('meta[name="description"]').setAttribute("content", copy.metaDescription);
+
+      document.querySelectorAll("[data-i18n]").forEach((node) => {
+        node.textContent = copy[node.dataset.i18n];
+      });
+
+      renderList("stores", copy.stores);
+      renderList("doesNotCollect", copy.doesNotCollect);
+
+      buttons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.lang === selected));
+      });
+
+      localStorage.setItem("grayscale-privacy-language", selected);
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+
+    setLanguage(initialLanguage);
+  </script>
 </body>
 </html>
